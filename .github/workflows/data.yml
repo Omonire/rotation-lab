@@ -7,10 +7,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore:
-      - "web/public/data/**"
-      - "web/**"
-      - "**.md"
+    paths:
+      - ".github/workflows/data.yml"
+      - "pipeline/**"
+      - "analysis/**"
+      - "requirements.txt"
 
 permissions:
   contents: write
@@ -30,19 +31,30 @@ jobs:
 
       - name: Download the raw play-by-play
         run: |
+          set -euxo pipefail
           mkdir -p data/raw/pbp2025
-          curl -sL -o data/raw/cdnnba_2025.tar.xz \
-            https://raw.githubusercontent.com/shufinskiy/nba_data/main/datasets/cdnnba_2025.tar.xz
-          tar -xf data/raw/cdnnba_2025.tar.xz -C data/raw/pbp2025
+          URL="https://raw.githubusercontent.com/shufinskiy/nba_data/main/datasets/cdnnba_2025.tar.xz"
+          curl -fL --retry 3 --retry-delay 5 -o data/raw/cdnnba_2025.tar.xz "$URL" \
+            || wget -q -O data/raw/cdnnba_2025.tar.xz "$URL"
+          ls -l data/raw/cdnnba_2025.tar.xz
+          tar -xJf data/raw/cdnnba_2025.tar.xz -C data/raw/pbp2025
+          ls -l data/raw/pbp2025
 
       - name: Build the JSON
-        run: python -m pipeline.build
+        run: |
+          set -euxo pipefail
+          python -m pipeline.build
+          ls -l web/public/data | head
 
       - name: Commit the JSON
         run: |
+          set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f web/public/data
-          git diff --cached --quiet && echo "no data change" && exit 0
+          if git diff --cached --quiet; then
+            echo "no data change"
+            exit 0
+          fi
           git commit -m "Rebuild site data from the raw play-by-play"
           git push
