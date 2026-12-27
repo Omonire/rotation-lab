@@ -1,0 +1,48 @@
+name: Build site data
+
+# Rebuilds web/public/data/*.json from the raw play-by-play and commits the result,
+# so the repo stays self-contained and the Vercel build always has data.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "web/public/data/**"
+      - "web/**"
+      - "**.md"
+
+permissions:
+  contents: write
+
+jobs:
+  build-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+
+      - name: Download the raw play-by-play
+        run: |
+          mkdir -p data/raw/pbp2025
+          curl -sL -o data/raw/cdnnba_2025.tar.xz \
+            https://raw.githubusercontent.com/shufinskiy/nba_data/main/datasets/cdnnba_2025.tar.xz
+          tar -xf data/raw/cdnnba_2025.tar.xz -C data/raw/pbp2025
+
+      - name: Build the JSON
+        run: python -m pipeline.build
+
+      - name: Commit the JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f web/public/data
+          git diff --cached --quiet && echo "no data change" && exit 0
+          git commit -m "Rebuild site data from the raw play-by-play"
+          git push
