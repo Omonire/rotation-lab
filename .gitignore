@@ -11,6 +11,17 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
+# web
+node_modules/
+.next/
+*.tsbuildinfo
+server.log
+server.pid
+
+# screenshots and logs
+shots/
+*.log
+
 # streamlit
 .streamlit/secrets.toml
 
