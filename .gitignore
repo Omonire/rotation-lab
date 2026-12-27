@@ -1,0 +1,20 @@
+# data
+data/raw/
+data/processed/
+*.parquet
+*.csv
+*.tar.xz
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# streamlit
+.streamlit/secrets.toml
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
