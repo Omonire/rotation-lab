@@ -54,7 +54,13 @@ def main() -> None:
         stints["lineupB"] = stints["lineupB"].map(tuple)
     else:
         stints = build_stints(df)
+        # Parquet cannot store frozensets, so the lineups go to disk as sorted lists.
+        stints["lineupA"] = stints["lineupA"].map(lambda s: sorted(int(i) for i in s))
+        stints["lineupB"] = stints["lineupB"].map(lambda s: sorted(int(i) for i in s))
+        STINTS.parent.mkdir(parents=True, exist_ok=True)
         stints.to_parquet(STINTS, index=False)
+        stints["lineupA"] = stints["lineupA"].map(tuple)
+        stints["lineupB"] = stints["lineupB"].map(tuple)
     print("stints", len(stints))
 
     long_all = lineups.long_stints(stints)
@@ -69,9 +75,7 @@ def main() -> None:
     check = rapm.holdout_check(long)
     print("holdout", check)
 
-    dates = (
-        df.groupby("gameId")["date"].min().reset_index()
-    )
+    dates = df.groupby("gameId")["date"].min().reset_index()
     per = fatigue.player_games(long)
     per = fatigue.add_schedule(per, dates)
     fatigue_fit = fatigue.fit_fatigue(per)
