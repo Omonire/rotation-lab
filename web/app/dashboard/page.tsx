@@ -1,5 +1,6 @@
 import Link from "next/link";
 import WelcomeTour from "@/components/WelcomeTour";
+import LineupRequest from "@/components/LineupRequest";
 import { getLeague, signed } from "@/lib/data";
 
 export default function Dashboard() {
@@ -46,6 +47,8 @@ export default function Dashboard() {
           <div className="s">Points per 100 possessions</div>
         </div>
       </div>
+
+      <LineupRequest teams={league.teams.map((team) => ({ team: team.team, name: team.name, net: team.net }))} />
 
       <div className="product-panel">
         <div className="panel-head">
