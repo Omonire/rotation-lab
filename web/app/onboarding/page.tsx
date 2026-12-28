@@ -41,6 +41,7 @@ export default function OnboardingPage() {
   const [team, setTeam] = useState<TeamFile | null>(null);
   const [savedTeam, setSavedTeam] = useState<string>("");
   const [loadError, setLoadError] = useState(false);
+  const [teamQuery, setTeamQuery] = useState("");
 
   useEffect(() => {
     let alive = true;
@@ -79,6 +80,12 @@ export default function OnboardingPage() {
       alive = false;
     };
   }, [teamCode]);
+
+  const filteredRows = useMemo(() => {
+    const query = teamQuery.trim().toLowerCase();
+    if (!query) return rows;
+    return rows.filter((row) => `${row.name} ${row.team} ${row.conference}`.toLowerCase().includes(query));
+  }, [rows, teamQuery]);
 
   const topLineup = useMemo(() => {
     if (!team || team.lineups.length === 0) return null;
@@ -139,6 +146,7 @@ export default function OnboardingPage() {
                 <span>✓ 30 teams loaded</span>
                 <span>✓ About 60 seconds</span>
               </div>
+              {filteredRows.length === 0 && <p className="onboard-error">No teams match that search. Try a team name or abbreviation.</p>}
               <div className="onboard-actions">
                 <button type="button" className="btn btn-primary btn-lg" onClick={() => setStep(1)}>
                   Get started →
@@ -190,8 +198,9 @@ export default function OnboardingPage() {
                 Pick a team. We will open its court board first. You can switch teams at any time.
               </p>
               {loadError && <p className="onboard-error">Could not load the team list. You can still open the workspace.</p>}
+              <div className="team-search-wrap"><label htmlFor="team-search">Find a team</label><span>{filteredRows.length} of {rows.length} teams</span><input id="team-search" type="search" value={teamQuery} onChange={(event) => setTeamQuery(event.target.value)} placeholder="Search by team, abbreviation or conference" /></div>
               <div className="team-pick-grid" role="listbox" aria-label="Teams">
-                {rows.map((t) => {
+                {filteredRows.map((t) => {
                   const c = teamColors(t.team);
                   return (
                     <button
@@ -217,7 +226,7 @@ export default function OnboardingPage() {
                 <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>
                   ← Back
                 </button>
-                <button type="button" className="btn btn-primary" onClick={finish}>
+                <button type="button" className="btn btn-primary" onClick={finish} disabled={!teamCode}>
                   Finish setup →
                 </button>
               </div>
