@@ -3,9 +3,8 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rotation Lab — NBA lineup and rotation analysis",
-  description:
-    "How much of an NBA lineup's net rating is real? Lineup ratings with uncertainty, player impact, and rest effects.",
+  title: "Rotation Lab — Basketball intelligence for smarter rotations",
+  description: "Explore lineup combinations, player impact and workload signals to make better basketball rotation decisions.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -14,21 +13,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <nav className="top">
           <div className="inner">
-            <Link href="/" className="brand">
-              Rotation<span>Lab</span>
-            </Link>
-            <Link href="/" className="link">
-              Teams
-            </Link>
-            <Link href="/method" className="link">
-              Method
-            </Link>
-            <span className="muted small" style={{ marginLeft: "auto" }}>
-              AQX Data Bowl 5.0
-            </span>
+            <Link href="/" className="brand"><span className="brand-mark">R</span> Rotation<span>Lab</span></Link>
+            <div className="nav-links">
+              <Link href="/dashboard" className="link">Workspace</Link>
+              <Link href="/teams" className="link">Teams</Link>
+              <Link href="/lineups" className="link">Lineups</Link>
+              <Link href="/players" className="link">Players</Link>
+              <Link href="/method" className="link">Methodology</Link>
+            </div>
+            <Link href="/dashboard" className="nav-cta">Open workspace <span>↗</span></Link>
           </div>
         </nav>
-        <main className="wrap">{children}</main>
+        <main>{children}</main>
       </body>
     </html>
   );
