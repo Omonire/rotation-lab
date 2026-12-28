@@ -11,28 +11,28 @@ export default function Home() {
 
   const features = [
     {
-      icon: "01",
+      icon: "🏀",
       title: "Court board",
       body: "Every five drawn as jerseys on a half court, with a roster number, a position and a name plate in team colors.",
       href: `/team/${showcaseRow.team}`,
       cta: "See a team board",
     },
     {
-      icon: "02",
+      icon: "📊",
       title: "Lineup explorer",
       body: "Rank five-player units by adjusted net rating. Each one carries a 90% noise band so a lucky small sample cannot fool you.",
       href: "/lineups",
       cta: "Explore lineups",
     },
     {
-      icon: "03",
+      icon: "⚡",
       title: "Player impact",
       body: "Ridge-adjusted plus-minus for every player, with on/off context. It is an estimate, shown with its uncertainty.",
       href: "/players",
       cta: "Open player index",
     },
     {
-      icon: "04",
+      icon: "🔋",
       title: "Load and rest",
       body: "Back-to-backs, rest days and heavy minutes. The one lever that repeats in this sample is rest.",
       href: "/rotation",
@@ -78,10 +78,10 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary btn-lg" href="/onboarding">
-                Enter the lab →
+                Start onboarding →
               </Link>
               <Link className="btn btn-ghost btn-lg" href="/dashboard">
-                Explore workspace
+                Open the workspace
               </Link>
             </div>
             <div className="hero-trust">
@@ -175,7 +175,7 @@ export default function Home() {
           <div className="section-head">
             <span className="kicker">What is inside</span>
             <h2>
-              A deeper read on the game, <em>one five at a time.</em>
+              A whole coaching suite, <em>built around the five.</em>
             </h2>
             <p>
               Football has the tactics board with the XI and the shirts. Basketball deserves the
